@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mcp-obsidian": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/ashutoshbijoor/Code/mcp-obsidian",
+        "run",
+        "mcp-obsidian"
+      ]
+    }
+  }
+}

@@ -2,6 +2,23 @@
 
 MCP server to interact with Obsidian via the Local REST API community plugin.
 
+> **About this fork.** This is the Accion Labs distribution of `mcp-obsidian`, originally written by [Markus Pfundstein](https://github.com/MarkusPfundstein/mcp-obsidian) and licensed under MIT. The Accion fork adds:
+>
+> - A [DXT bundle](./dxt/) for one-click installation in Claude Desktop
+> - A [Cowork plugin](./cowork-plugin/obsidian/) with skills, slash commands, and subagents
+> - A [beginner-friendly install guide](./INSTALL-GUIDE.md) covering Mac and Windows
+> - A [release workflow](./.github/workflows/release.yml) that builds platform-specific DXTs automatically
+>
+> The MCP server code itself is unchanged from upstream. Credit and copyright remain with the original author.
+
+## Quick start
+
+For the simplest install, see the [Install Guide](./INSTALL-GUIDE.md). For most users this means:
+
+1. Install Obsidian and enable the [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) community plugin.
+2. Download the right `.dxt` file from [the latest release](https://github.com/accionlabs/mcp-obsidian/releases/latest) and double-click it in Claude Desktop.
+3. Paste your API key when prompted. Done.
+
 <a href="https://glama.ai/mcp/servers/3wko1bhuek"><img width="380" height="200" src="https://glama.ai/mcp/servers/3wko1bhuek/badge" alt="server for Obsidian MCP server" /></a>
 
 ## Components

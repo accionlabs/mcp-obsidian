@@ -1,0 +1,102 @@
+name: Build and Release DXT
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      build_only:
+        description: 'Build artifacts without creating a release'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform_tag }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            platform_tag: darwin-arm64
+            shell: bash
+            script: bash dxt/build.sh
+          - os: macos-13
+            platform_tag: darwin-x86_64
+            shell: bash
+            script: bash dxt/build.sh
+          - os: windows-latest
+            platform_tag: win32-x86_64
+            shell: powershell
+            script: powershell -ExecutionPolicy Bypass -File dxt\build.ps1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build DXT
+        run: ${{ matrix.script }}
+
+      - name: List build output
+        shell: bash
+        run: ls -la dxt/dist/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: obsidian-${{ matrix.platform_tag }}
+          path: dxt/dist/obsidian-${{ matrix.platform_tag }}.dxt
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Create GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v') && !inputs.build_only
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: List release files
+        run: ls -la dist/
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.dxt
+          generate_release_notes: true
+          body: |
+            ## Obsidian MCP Server DXT bundles
+
+            Pick the file that matches your computer:
+
+            | Your computer | File |
+            |---|---|
+            | Apple Silicon Mac (M-series) | `obsidian-darwin-arm64.dxt` |
+            | Intel Mac | `obsidian-darwin-x86_64.dxt` |
+            | Windows 64-bit | `obsidian-win32-x86_64.dxt` |
+
+            Double-click the file in Finder or File Explorer to install in Claude Desktop.
+
+            See [INSTALL-GUIDE.md](https://github.com/accionlabs/mcp-obsidian/blob/main/INSTALL-GUIDE.md) for the full walkthrough.
+
+            ### Prerequisites
+            - Obsidian with the [Local REST API](https://github.com/coddingtonbear/obsidian-local-rest-api) community plugin enabled
+            - Claude Desktop installed
+            - Your Obsidian API key (Settings, Local REST API, copy the key)

@@ -9,3 +9,10 @@ wheels/
 # Virtual environments
 .venv
 .env
+
+# Cowork plugin build artifact
+cowork-plugin/obsidian.plugin
+
+# DXT build artifacts
+dxt/build/
+dxt/dist/

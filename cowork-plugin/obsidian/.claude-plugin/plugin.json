@@ -1,0 +1,17 @@
+{
+  "name": "obsidian",
+  "version": "0.1.0",
+  "description": "Connect to your Obsidian vault for personal knowledge management. Includes skills, commands, and agents for daily notes, searching, synthesizing across notes, and authoring well-linked content. Wraps the mcp-obsidian server (https://github.com/MarkusPfundstein/mcp-obsidian).",
+  "author": {
+    "name": "Ash"
+  },
+  "homepage": "https://github.com/MarkusPfundstein/mcp-obsidian",
+  "keywords": [
+    "obsidian",
+    "knowledge-management",
+    "notes",
+    "zettelkasten",
+    "vault",
+    "personal-productivity"
+  ]
+}
